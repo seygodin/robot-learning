@@ -1,0 +1,26 @@
+{
+  "word2idx": {
+    "<pad>": 0,
+    "<unk>": 1,
+    "and": 2,
+    "basket": 3,
+    "block": 4,
+    "in": 5,
+    "is": 6,
+    "it": 7,
+    "next": 8,
+    "not": 9,
+    "on": 10,
+    "pick": 11,
+    "plate": 12,
+    "put": 13,
+    "red": 14,
+    "stack": 15,
+    "that": 16,
+    "the": 17,
+    "to": 18,
+    "up": 19,
+    "yellow": 20
+  },
+  "max_len": 20
+}

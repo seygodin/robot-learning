@@ -1,0 +1,25 @@
+# Dataset & auto-generated image cache (~40GB)
+piper_data/
+piper_data_cache/
+*_cache/
+
+# Evaluation outputs
+eval_videos/
+*.mp4
+
+# Model weights (large binaries; GitHub rejects files >100MB)
+*.safetensors
+
+# Python / editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+logs/
+wandb/
+
+# Local experiment notes (not pushed)
+experiments.md
+docs/

@@ -1,0 +1,13 @@
+{
+  "model_name": "act",
+  "chunk_size": 50,
+  "model_kwargs": {
+    "d_model": 128,
+    "latent_dim": 32,
+    "nhead": 4,
+    "enc_layers": 4,
+    "dec_layers": 2,
+    "kl_weight": 10.0,
+    "img_scale": 0.5
+  }
+}

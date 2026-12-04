@@ -1,0 +1,15 @@
+# torch/torchvision cu128 wheels are not on the default PyPI index -> need the PyTorch-specific index
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+mujoco==3.3.2
+numpy==2.2.6
+pillow==12.3.0
+opencv-python==5.0.0.93
+imageio==2.38.0
+imageio-ffmpeg==0.6.0
+glfw==2.10.2
+PyOpenGL==3.1.10
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+safetensors==0.6.2
+tqdm==4.67.1
