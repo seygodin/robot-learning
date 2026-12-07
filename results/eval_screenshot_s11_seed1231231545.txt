@@ -1,0 +1,33 @@
+[gl_select] headless environment detected -> MUJOCO_GL=egl
+=== Multi-task evaluation: 10 tasks x 50 episodes, seed=1231231545, max_steps=500 ===
+task00: 100%|██████████| 50/50 [02:28<00:00,  2.97s/ep, success=50/50]
+[task 0] 'put the red block in the basket'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task01: 100%|██████████| 50/50 [02:37<00:00,  3.14s/ep, success=50/50]
+[task 1] 'put the yellow block on the plate'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task02: 100%|██████████| 50/50 [02:36<00:00,  3.13s/ep, success=50/50]
+[task 2] 'put the red block on the plate next to the basket'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task03: 100%|██████████| 50/50 [02:43<00:00,  3.26s/ep, success=50/50]
+[task 3] 'put the yellow block in the basket next to the plate'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task04: 100%|██████████| 50/50 [05:58<00:00,  7.17s/ep, success=50/50]
+[task 4] 'put the red block in the basket and the yellow block on the plate'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task05: 100%|██████████| 50/50 [02:50<00:00,  3.42s/ep, success=50/50]
+[task 5] 'pick up the block on the plate and put it in the basket'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task06: 100%|██████████| 50/50 [02:48<00:00,  3.38s/ep, success=50/50]
+[task 6] 'pick up the block that is not on the plate and put it in the basket'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task07: 100%|██████████| 50/50 [02:50<00:00,  3.40s/ep, success=50/50]
+[task 7] 'pick up the block in the basket and put it on the plate'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task08: 100%|██████████| 50/50 [02:46<00:00,  3.34s/ep, success=50/50]
+[task 8] 'pick up the block that is not in the basket and put it on the plate'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+task09: 100%|██████████| 50/50 [02:52<00:00,  3.46s/ep, success=50/50]
+[task 9] 'stack the red block on the yellow block'
+    50/50 succeeded (100.0%)  95% CI [92.9%, 100.0%]
+=== Average success rate over the 10 tasks: 100.0% ===

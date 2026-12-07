@@ -1,0 +1,953 @@
+{
+ "ckpt": "checkpoint/s9_mix10_ft",
+ "seed": 20261203,
+ "episodes": 20,
+ "conds": {
+  "nominal": [
+   "-",
+   "no perturbation"
+  ],
+  "dark": [
+   "camera",
+   "global brightness x0.6"
+  ],
+  "dark2": [
+   "camera",
+   "global brightness x0.4"
+  ],
+  "dark3": [
+   "camera",
+   "global brightness x0.25"
+  ],
+  "bright": [
+   "camera",
+   "global brightness x1.4"
+  ],
+  "bright2": [
+   "camera",
+   "global brightness x1.8"
+  ],
+  "bright3": [
+   "camera",
+   "global brightness x2.4"
+  ],
+  "low_contrast": [
+   "camera",
+   "contrast x0.6 around the image mean"
+  ],
+  "low_contrast2": [
+   "camera",
+   "contrast x0.3 around the image mean"
+  ],
+  "gamma": [
+   "camera",
+   "gamma 1.5"
+  ],
+  "gamma2": [
+   "camera",
+   "gamma 2.2"
+  ],
+  "warm_wb": [
+   "camera",
+   "white balance R x(1+0.15), B x(1-0.15)"
+  ],
+  "warm_wb2": [
+   "camera",
+   "white balance R x(1+0.3), B x(1-0.3)"
+  ],
+  "cool_wb": [
+   "camera",
+   "white balance R x(1+-0.15), B x(1--0.15)"
+  ],
+  "cool_wb2": [
+   "camera",
+   "white balance R x(1+-0.3), B x(1--0.3)"
+  ],
+  "flicker": [
+   "camera",
+   "per-frame brightness x U(1-0.2, 1+0.2)"
+  ],
+  "flicker2": [
+   "camera",
+   "per-frame brightness x U(1-0.4, 1+0.4)"
+  ],
+  "noise8": [
+   "camera",
+   "Gaussian sensor noise sigma 8/255"
+  ],
+  "noise16": [
+   "camera",
+   "Gaussian sensor noise sigma 16/255"
+  ],
+  "noise24": [
+   "camera",
+   "Gaussian sensor noise sigma 24/255"
+  ],
+  "noise32": [
+   "camera",
+   "Gaussian sensor noise sigma 32/255"
+  ],
+  "blur": [
+   "camera",
+   "Gaussian blur sigma 1.5 px"
+  ],
+  "blur3": [
+   "camera",
+   "Gaussian blur sigma 3.0 px"
+  ],
+  "blur5": [
+   "camera",
+   "Gaussian blur sigma 5.0 px"
+  ],
+  "jpeg30": [
+   "camera",
+   "JPEG quality 30"
+  ],
+  "jpeg15": [
+   "camera",
+   "JPEG quality 15"
+  ],
+  "jpeg8": [
+   "camera",
+   "JPEG quality 8"
+  ],
+  "front_shift": [
+   "calibration",
+   "front image shifted 8 px (random direction per episode)"
+  ],
+  "front_shift16": [
+   "calibration",
+   "front image shifted 16 px (random direction per episode)"
+  ],
+  "front_shift24": [
+   "calibration",
+   "front image shifted 24 px (random direction per episode)"
+  ],
+  "front_rot": [
+   "calibration",
+   "front image rotated +-3 deg per episode"
+  ],
+  "front_rot6": [
+   "calibration",
+   "front image rotated +-6 deg per episode"
+  ],
+  "front_rot10": [
+   "calibration",
+   "front image rotated +-10 deg per episode"
+  ],
+  "occlusion": [
+   "camera",
+   "60x60 grey patch on the front image per episode"
+  ],
+  "occlusion90": [
+   "camera",
+   "90x90 grey patch on the front image per episode"
+  ],
+  "stale_obs": [
+   "timing",
+   "camera frames repeat the previous step with p=0.2"
+  ],
+  "stale50": [
+   "timing",
+   "camera frames repeat the previous step with p=0.5"
+  ],
+  "state_noise": [
+   "proprio",
+   "joint-encoder noise sigma 0.01 rad"
+  ],
+  "state_noise03": [
+   "proprio",
+   "joint-encoder noise sigma 0.03 rad"
+  ],
+  "state_bias": [
+   "proprio",
+   "constant joint offset +-0.02 rad per joint per episode"
+  ],
+  "state_bias05": [
+   "proprio",
+   "constant joint offset +-0.05 rad per joint per episode"
+  ],
+  "state_bias10": [
+   "proprio",
+   "constant joint offset +-0.1 rad per joint per episode"
+  ],
+  "latency1": [
+   "timing",
+   "actions executed 1 steps late (50 ms/step)"
+  ],
+  "latency3": [
+   "timing",
+   "actions executed 3 steps late (50 ms/step)"
+  ],
+  "latency5": [
+   "timing",
+   "actions executed 5 steps late (50 ms/step)"
+  ],
+  "latency8": [
+   "timing",
+   "actions executed 8 steps late (50 ms/step)"
+  ],
+  "latency10": [
+   "timing",
+   "actions executed 10 steps late (50 ms/step)"
+  ],
+  "latency12": [
+   "timing",
+   "actions executed 12 steps late (50 ms/step)"
+  ],
+  "latency3c": [
+   "timing",
+   "actions executed 3 steps late, policy compensates (uses chunk entry offset+d)"
+  ],
+  "latency5c": [
+   "timing",
+   "actions executed 5 steps late, policy compensates (uses chunk entry offset+d)"
+  ],
+  "latency8c": [
+   "timing",
+   "actions executed 8 steps late, policy compensates (uses chunk entry offset+d)"
+  ],
+  "latency10c": [
+   "timing",
+   "actions executed 10 steps late, policy compensates (uses chunk entry offset+d)"
+  ],
+  "latency12c": [
+   "timing",
+   "actions executed 12 steps late, policy compensates (uses chunk entry offset+d)"
+  ],
+  "latency5j": [
+   "timing",
+   "actions executed 5+-1 steps late (jitter)"
+  ],
+  "latency5jc": [
+   "timing",
+   "actions executed 5+-1 steps late (jitter), policy compensates with d"
+  ],
+  "latency8j": [
+   "timing",
+   "actions executed 8+-1 steps late (jitter)"
+  ],
+  "latency8jc": [
+   "timing",
+   "actions executed 8+-1 steps late (jitter), policy compensates with d"
+  ],
+  "act_noise": [
+   "actuation",
+   "Gaussian noise sigma 0.01 rad on executed arm commands"
+  ],
+  "act_noise03": [
+   "actuation",
+   "Gaussian noise sigma 0.03 rad on executed arm commands"
+  ]
+ },
+ "results": {
+  "nominal": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "dark": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "dark2": {
+   "0": 19,
+   "1": 20,
+   "2": 19,
+   "3": 20,
+   "4": 13,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 15
+  },
+  "dark3": {
+   "0": 18,
+   "1": 13,
+   "2": 18,
+   "3": 14,
+   "4": 5,
+   "5": 18,
+   "6": 18,
+   "7": 18,
+   "8": 16,
+   "9": 5
+  },
+  "bright": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "bright2": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 6,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 16
+  },
+  "bright3": {
+   "0": 20,
+   "1": 8,
+   "2": 6,
+   "3": 20,
+   "4": 2,
+   "5": 20,
+   "6": 20,
+   "7": 5,
+   "8": 11,
+   "9": 1
+  },
+  "low_contrast": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "low_contrast2": {
+   "0": 20,
+   "1": 19,
+   "2": 19,
+   "3": 18,
+   "4": 16,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 19,
+   "9": 19
+  },
+  "gamma": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "gamma2": {
+   "0": 20,
+   "1": 20,
+   "2": 19,
+   "3": 20,
+   "4": 18,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 18
+  },
+  "warm_wb": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "warm_wb2": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 16
+  },
+  "cool_wb": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "cool_wb2": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 19,
+   "4": 18,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "flicker": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "flicker2": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "noise8": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 19
+  },
+  "noise16": {
+   "0": 19,
+   "1": 19,
+   "2": 19,
+   "3": 20,
+   "4": 17,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 19,
+   "9": 16
+  },
+  "noise24": {
+   "0": 19,
+   "1": 19,
+   "2": 19,
+   "3": 19,
+   "4": 14,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 19,
+   "9": 9
+  },
+  "noise32": {
+   "0": 19,
+   "1": 18,
+   "2": 19,
+   "3": 17,
+   "4": 7,
+   "5": 19,
+   "6": 19,
+   "7": 20,
+   "8": 19,
+   "9": 10
+  },
+  "blur": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "blur3": {
+   "0": 20,
+   "1": 17,
+   "2": 19,
+   "3": 19,
+   "4": 16,
+   "5": 19,
+   "6": 19,
+   "7": 20,
+   "8": 19,
+   "9": 17
+  },
+  "blur5": {
+   "0": 9,
+   "1": 7,
+   "2": 9,
+   "3": 9,
+   "4": 1,
+   "5": 10,
+   "6": 8,
+   "7": 12,
+   "8": 11,
+   "9": 1
+  },
+  "jpeg30": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 19,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 19
+  },
+  "jpeg15": {
+   "0": 20,
+   "1": 20,
+   "2": 19,
+   "3": 20,
+   "4": 17,
+   "5": 20,
+   "6": 19,
+   "7": 20,
+   "8": 19,
+   "9": 19
+  },
+  "jpeg8": {
+   "0": 19,
+   "1": 19,
+   "2": 19,
+   "3": 19,
+   "4": 14,
+   "5": 16,
+   "6": 18,
+   "7": 19,
+   "8": 18,
+   "9": 17
+  },
+  "front_shift": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "front_shift16": {
+   "0": 17,
+   "1": 19,
+   "2": 19,
+   "3": 19,
+   "4": 19,
+   "5": 20,
+   "6": 19,
+   "7": 20,
+   "8": 19,
+   "9": 19
+  },
+  "front_shift24": {
+   "0": 16,
+   "1": 13,
+   "2": 17,
+   "3": 16,
+   "4": 10,
+   "5": 16,
+   "6": 15,
+   "7": 20,
+   "8": 15,
+   "9": 14
+  },
+  "front_rot": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "front_rot6": {
+   "0": 19,
+   "1": 19,
+   "2": 20,
+   "3": 19,
+   "4": 18,
+   "5": 19,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "front_rot10": {
+   "0": 17,
+   "1": 15,
+   "2": 16,
+   "3": 17,
+   "4": 8,
+   "5": 15,
+   "6": 15,
+   "7": 18,
+   "8": 19,
+   "9": 15
+  },
+  "occlusion": {
+   "0": 19,
+   "1": 15,
+   "2": 17,
+   "3": 16,
+   "4": 19,
+   "5": 18,
+   "6": 17,
+   "7": 19,
+   "8": 19,
+   "9": 17
+  },
+  "occlusion90": {
+   "0": 15,
+   "1": 12,
+   "2": 16,
+   "3": 14,
+   "4": 9,
+   "5": 18,
+   "6": 17,
+   "7": 13,
+   "8": 18,
+   "9": 7
+  },
+  "stale_obs": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "stale50": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "state_noise": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "state_noise03": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "state_bias": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "state_bias05": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 19
+  },
+  "state_bias10": {
+   "0": 18,
+   "1": 17,
+   "2": 13,
+   "3": 12,
+   "4": 13,
+   "5": 19,
+   "6": 17,
+   "7": 15,
+   "8": 17,
+   "9": 12
+  },
+  "latency1": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency3": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency5": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 6,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency8": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 0,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency10": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 0,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency12": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 0,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency3c": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency5c": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency8c": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency10c": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency12c": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency5j": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 13,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency5jc": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency8j": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 0,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "latency8jc": {
+   "0": 20,
+   "1": 20,
+   "2": 19,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "act_noise": {
+   "0": 20,
+   "1": 20,
+   "2": 20,
+   "3": 20,
+   "4": 20,
+   "5": 20,
+   "6": 20,
+   "7": 20,
+   "8": 20,
+   "9": 20
+  },
+  "act_noise03": {
+   "0": 20,
+   "1": 20,
+   "2": 18,
+   "3": 20,
+   "4": 18,
+   "5": 20,
+   "6": 19,
+   "7": 20,
+   "8": 19,
+   "9": 19
+  }
+ }
+}
