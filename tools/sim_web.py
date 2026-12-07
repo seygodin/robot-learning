@@ -155,7 +155,7 @@ class Worker(threading.Thread):
                 pass
             except Exception:  # details go to the server log only; the page gets a generic message
                 traceback.print_exc()
-                job.out.put(("error", "시뮬레이션 중 오류가 발생했습니다 (서버 로그 참조)."))
+                job.out.put(("error", "An error occurred during the simulation (see the server log)."))
             finally:
                 self.busy = False
                 PENDING.discard(job)
@@ -209,13 +209,13 @@ CSS = """
 footer {display: none !important;}
 """
 
-INTRO = """# Piper 다중 작업 시뮬레이터
-최종 모델(`{ckpt}`)이 고른 작업·seed·에피소드 장면을 이 서버 GPU에서 실시간으로 수행합니다.
+INTRO = """# Piper multi-task simulator
+The final model (`{ckpt}`) runs the scene for the chosen task, seed and episode in real time on this server's GPU.
 
-- **seed + 작업 + 에피소드 번호 k**가 같으면, 공식 평가(`evaluate_multitask.py --seed <seed>`)의 해당 작업 **k번째 에피소드와 같은 장면**입니다.
-- 공식 조건: 최대 500 step, 5 step 연속 성공이면 성공. 바꾸면 결과에 "공식 조건 아님"이 표시됩니다.
-- 장면은 같지만 GPU 부동소수점 연산(fp32)이 매번 미세하게 달라서, 같은 장면을 다시 돌려도 step 수가 조금 달라질 수 있고 성공/실패 경계에 있는 장면은 결과가 바뀔 수도 있습니다.
-- 한 번에 한 실행만 할 수 있습니다 (사용자당 1개).
+- With the same **seed + task + episode number k**, the scene is **the same as the k-th episode** of that task in the official evaluation (`evaluate_multitask.py --seed <seed>`).
+- Official conditions: at most 500 steps; success means 5 consecutive success steps. If you change them, the result shows "Not official conditions".
+- The scene is the same, but GPU floating-point math (fp32) differs slightly on every run. So rerunning the same scene can give a slightly different step count, and a scene on the success/failure boundary can change its result.
+- You can run only one episode at a time (1 per user).
 """
 
 
@@ -236,24 +236,24 @@ def build_ui(jobs, workers, ckpt_dir):
             tid, seed, ep = int(tid), int(seed), int(ep)
             max_steps, stable = int(max_steps), int(stable)
         except (TypeError, ValueError):
-            raise gr.Error("작업, seed, 에피소드 번호를 모두 입력하세요.")
+            raise gr.Error("Enter the task, seed and episode number.")
         if not 0 <= tid < len(env.TASKS):
-            raise gr.Error("작업 번호는 0~9입니다.")
+            raise gr.Error("The task number must be 0~9.")
         if not 1 <= seed <= 2**31 - 1:
-            raise gr.Error("seed는 1 이상 2147483647 이하로 입력하세요. (0은 공식 안내상 사용 금지)")
+            raise gr.Error("Enter a seed from 1 to 2147483647. (0 is not allowed by the official instructions)")
         if not 0 <= ep <= MAX_EPISODE_INDEX:
-            raise gr.Error(f"에피소드 번호는 0~{MAX_EPISODE_INDEX}입니다.")
+            raise gr.Error(f"The episode number must be 0~{MAX_EPISODE_INDEX}.")
         if not 1 <= max_steps <= MAX_STEPS_CAP or not 1 <= stable <= 50:
-            raise gr.Error(f"최대 step은 1~{MAX_STEPS_CAP}, 연속 성공 step은 1~50입니다.")
+            raise gr.Error(f"Max steps must be 1~{MAX_STEPS_CAP}, and consecutive success steps must be 1~50.")
         with PENDING_LOCK:
             if sess in ACTIVE_SESSIONS:
-                raise gr.Error("이미 실행 중인 에피소드가 있습니다. 끝나거나 중지한 뒤 다시 실행하세요.")
+                raise gr.Error("An episode is already running. Wait for it to finish or stop it, then run again.")
             ACTIVE_SESSIONS.add(sess)
             job = Job(tid, seed, ep, max_steps, stable)
             job.t_submit = time.time()
             PENDING.add(job)
         jobs.put(job)
-        head = f"**작업 {tid}** · seed `{seed}` · 에피소드 {ep}"
+        head = f"**Task {tid}** · seed `{seed}` · episode {ep}"
         started = False
 
         def wait_msg():
@@ -261,8 +261,8 @@ def build_ui(jobs, workers, ckpt_dir):
             busy = sum(w.busy for w in workers)
             waiting_ahead = max(0, ahead - busy)          # jobs ahead that have not reached a worker yet
             if waiting_ahead == 0 and busy < len(workers):
-                return f"{head} — 장면 준비 중…"
-            return f"{head} — 대기 중 (실행 중 {busy}개, 앞에 대기 {waiting_ahead}개)"
+                return f"{head} — preparing the scene…"
+            return f"{head} — queued ({busy} running, {waiting_ahead} waiting ahead)"
 
         try:
             yield wait_msg(), None, None, gr.update(), history
@@ -275,23 +275,23 @@ def build_ui(jobs, workers, ckpt_dir):
                     continue
                 started = True
                 if kind == "start":
-                    yield f"{head} — 실행 중 (0 / {max_steps} step)", payload[0], None, gr.update(), history
+                    yield f"{head} — running (0 / {max_steps} step)", payload[0], None, gr.update(), history
                 elif kind == "progress":
                     step, frame = payload
-                    yield f"{head} — 실행 중 ({step} / {max_steps} step)", frame, None, gr.update(), history
+                    yield f"{head} — running ({step} / {max_steps} step)", frame, None, gr.update(), history
                 elif kind == "error":
-                    raise gr.Error(f"실행 오류: {payload[0]}")
+                    raise gr.Error(f"Run error: {payload[0]}")
                 elif kind == "done":
                     r = payload[0]
-                    tag = ("<span class='result-ok'>성공</span>" if r["success"]
-                           else "<span class='result-fail'>실패</span>")
-                    cond = ("공식 평가 조건과 같음" if official(max_steps, stable)
-                            else f"**공식 조건 아님** (최대 {max_steps} step, 연속 {stable} step)")
+                    tag = ("<span class='result-ok'>Success</span>" if r["success"]
+                           else "<span class='result-fail'>Failure</span>")
+                    cond = ("Same as the official evaluation conditions" if official(max_steps, stable)
+                            else f"**Not official conditions** (max {max_steps} step, {stable} consecutive step)")
                     t_sim = r["steps"] / env.CONTROL_HZ
-                    msg = (f"{head} — {tag} · {r['steps']} step (시뮬레이션 시간 {t_sim:.1f}초, "
-                           f"실제 계산 {r['sec']:.1f}초)<br>{cond}")
-                    history.insert(0, [tid, seed, ep, "성공" if r["success"] else "실패", r["steps"],
-                                       "예" if official(max_steps, stable) else "아니오"])
+                    msg = (f"{head} — {tag} · {r['steps']} step (simulated time {t_sim:.1f} s, "
+                           f"actual compute {r['sec']:.1f} s)<br>{cond}")
+                    history.insert(0, [tid, seed, ep, "Success" if r["success"] else "Failure", r["steps"],
+                                       "Yes" if official(max_steps, stable) else "No"])
                     yield msg, gr.update(), r["video"], history, history
                     return
         finally:
@@ -303,34 +303,34 @@ def build_ui(jobs, workers, ckpt_dir):
     def random_seed():
         return secrets.randbelow(2**31 - 1) + 1
 
-    with gr.Blocks(title="Piper 시뮬레이터", delete_cache=(1800, 3600)) as demo:
+    with gr.Blocks(title="Piper simulator", delete_cache=(1800, 3600)) as demo:
         gr.Markdown(INTRO.format(ckpt=ckpt_dir))
         with gr.Row():
             with gr.Column(scale=1, min_width=320):
-                task_dd = gr.Dropdown(task_choices(), value=0, label="작업")
+                task_dd = gr.Dropdown(task_choices(), value=0, label="Task")
                 with gr.Row():
                     seed_in = gr.Number(value=random_seed(), precision=0, minimum=1, maximum=2**31 - 1,
                                         label="seed", scale=3)
-                    dice = gr.Button("무작위 seed", scale=1, min_width=90)
+                    dice = gr.Button("Random seed", scale=1, min_width=90)
                 ep_in = gr.Slider(0, MAX_EPISODE_INDEX, value=0, step=1,
-                                  label="에피소드 번호 k (공식 평가의 k번째 장면)")
-                with gr.Accordion("평가 조건 (기본값 = 공식 조건)", open=False):
+                                  label="Episode number k (k-th scene of the official evaluation)")
+                with gr.Accordion("Evaluation conditions (default = official conditions)", open=False):
                     max_in = gr.Number(value=500, precision=0, minimum=1, maximum=MAX_STEPS_CAP,
-                                       label="최대 step")
+                                       label="Max steps")
                     stable_in = gr.Number(value=ev.REQUIRED_STABLE_STEPS, precision=0,
-                                          label="연속 성공 step")
-                run_btn = gr.Button("실행", variant="primary")
-                stop_btn = gr.Button("중지")
+                                          label="Consecutive success steps")
+                run_btn = gr.Button("Run", variant="primary")
+                stop_btn = gr.Button("Stop")
             with gr.Column(scale=2):
-                status = gr.Markdown("작업과 seed를 고르고 **실행**을 누르세요.")
-                live = gr.Image(label="실시간 화면 (왼쪽: 정면 카메라, 오른쪽: 손목 카메라)",
+                status = gr.Markdown("Choose a task and seed, then press **Run**.")
+                live = gr.Image(label="Live view (left: front camera, right: wrist camera)",
                                 format="jpeg", interactive=False, elem_id="live", height=300)
-                video = gr.Video(label="에피소드 영상 (20 fps)", interactive=False, elem_id="video",
+                video = gr.Video(label="Episode video (20 fps)", interactive=False, elem_id="video",
                                  autoplay=True, height=300)
         hist_state = gr.State([])
-        hist = gr.Dataframe(headers=["작업", "seed", "에피소드", "결과", "step", "공식 조건"],
+        hist = gr.Dataframe(headers=["Task", "seed", "Episode", "Result", "step", "Official conditions"],
                             datatype=["number", "number", "number", "str", "number", "str"],
-                            value=[], interactive=False, label="이번 접속에서 실행한 기록")
+                            value=[], interactive=False, label="Runs in this session")
 
         dice.click(random_seed, outputs=seed_in)
         ev_run = run_btn.click(run, inputs=[task_dd, seed_in, ep_in, max_in, stable_in, hist_state],
@@ -339,7 +339,7 @@ def build_ui(jobs, workers, ckpt_dir):
 
         def stop_msg(cur):
             cur = cur or ""
-            return "중지했습니다." if ("실행 중" in cur or "대기 중" in cur or "준비 중" in cur) else gr.update()
+            return "Stopped." if ("— running (" in cur or "— queued (" in cur or "— preparing the scene" in cur) else gr.update()
         stop_btn.click(stop_msg, inputs=status, outputs=status, cancels=[ev_run])
     return demo
 

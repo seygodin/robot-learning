@@ -110,7 +110,7 @@ def build_html(out):
         lo, hi = wilson_ci(k, n)
         eps = res[t].get("episodes")
         fails = [e["ep"] for e in eps if not e["success"]] if eps else None
-        fail_txt = ("–" if not fails else ", ".join(str(e) for e in fails)) if fails is not None else "(기록 없음)"
+        fail_txt = ("–" if not fails else ", ".join(str(e) for e in fails)) if fails is not None else "(no record)"
         cls = " class='bad'" if k < n else ""
         rows.append(f"<tr{cls}><td>{t}</td><td>{html.escape(tasks[t])}</td><td class='num'>{k} / {n}</td>"
                     f"<td class='num'>{k / n:.1%}</td><td class='num'>[{lo:.1%}, {hi:.1%}]</td><td>{fail_txt}</td></tr>")
@@ -118,18 +118,18 @@ def build_html(out):
         for ep, ok, rel in vids.get(t, []):
             tag = "ok" if ok else "fail"
             cards.append(f"<figure class='{tag}'><video src='{html.escape(rel)}' controls preload='none' muted></video>"
-                         f"<figcaption>ep {ep} · <b>{'성공' if ok else '실패'}</b></figcaption></figure>")
+                         f"<figcaption>ep {ep} · <b>{'Success' if ok else 'Failure'}</b></figcaption></figure>")
         if cards:
             secs.append(f"<section><h2>task {t} <span>{html.escape(tasks[t])}</span></h2>"
                         f"<div class='grid'>{''.join(cards)}</div></section>")
     text = open(os.path.join(out, "eval_output.txt")).read()
-    mode = "evaluate_multitask.py 직접 실행" if meta["mode"] == "official" else \
-        "tools/eval_par.py 병렬 실행 (공식 run_episode, 같은 장면·같은 결과)"
-    cond = "공식 평가 조건과 같음" if official_cond else "<b class='warn'>공식 조건 아님 (task 수·에피소드 수·step 수 확인)</b>"
-    vid_note = ("각 task의 앞 {0}개 에피소드 + 모든 실패 에피소드" if meta["mode"] == "fast" and meta.get("fail_videos")
-                else "각 task의 앞 {0}개 에피소드").format(meta["n_videos"])
+    mode = "evaluate_multitask.py run directly" if meta["mode"] == "official" else \
+        "tools/eval_par.py parallel run (official run_episode, same scenes and same results)"
+    cond = "Same as the official evaluation conditions" if official_cond else "<b class='warn'>Not official conditions (check the number of tasks, episodes and steps)</b>"
+    vid_note = ("First {0} episodes of each task + all failed episodes" if meta["mode"] == "fast" and meta.get("fail_videos")
+                else "First {0} episodes of each task").format(meta["n_videos"])
     page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>seed {meta['seed']} 평가</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>seed {meta['seed']} evaluation</title>
 <style>
 :root{{--bg:#fff;--fg:#1a1a1a;--mute:#666;--line:#e3e3e3;--ok:#1f7a3a;--fail:#b3261e;--code:#f5f5f5}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#151515;--fg:#eee;--mute:#aaa;--line:#333;--ok:#5cc27a;--fail:#ff8a80;--code:#222}}}}
@@ -144,14 +144,14 @@ figure{{margin:0;border:2px solid var(--line);border-radius:8px;overflow:hidden}
 video{{width:100%;display:block;background:#000;aspect-ratio:640/240}} figcaption{{padding:4px 8px}}
 .ok b{{color:var(--ok)}} .fail b{{color:var(--fail)}} label{{display:inline-block;margin:8px 0}}
 </style></head><body>
-<h1>평균 성공률 {mean:.1%} <span style="font-weight:400;font-size:16px">({tot_ok} / {tot_n} 에피소드)</span></h1>
-<div class="sub">seed {meta['seed']} · {len(res)} task × {meta['episodes']} 에피소드 · max {meta['max_steps']} step ·
-연속 {meta['stable_steps']} step 성공 유지 · {cond}<br>checkpoint {html.escape(meta['ckpt'])} · {mode}</div>
-<table><tr><th>task</th><th>instruction</th><th>성공</th><th>성공률</th><th>95% CI (Wilson)</th><th>실패 에피소드</th></tr>
+<h1>Mean success rate {mean:.1%} <span style="font-weight:400;font-size:16px">({tot_ok} / {tot_n} episodes)</span></h1>
+<div class="sub">seed {meta['seed']} · {len(res)} task × {meta['episodes']} episodes · max {meta['max_steps']} step ·
+success held for {meta['stable_steps']} consecutive steps · {cond}<br>checkpoint {html.escape(meta['ckpt'])} · {mode}</div>
+<table><tr><th>task</th><th>instruction</th><th>Success</th><th>Success rate</th><th>95% CI (Wilson)</th><th>Failed episodes</th></tr>
 {''.join(rows)}</table>
-<details><summary>evaluate_multitask.py 출력 형식</summary><pre>{html.escape(text)}</pre></details>
-<div class="sub">영상: {vid_note} · 왼쪽 front, 오른쪽 wrist 카메라 (20 fps)</div>
-<label><input type="checkbox" id="onlyfail"> 실패 영상만 보기</label>
+<details><summary>evaluate_multitask.py output format</summary><pre>{html.escape(text)}</pre></details>
+<div class="sub">Videos: {vid_note} · left: front camera, right: wrist camera (20 fps)</div>
+<label><input type="checkbox" id="onlyfail"> Show failed videos only</label>
 {''.join(secs)}
 <script>
 document.getElementById('onlyfail').addEventListener('change', e => {{
